@@ -1,0 +1,918 @@
+User: You are a senior front-end engineer.
+Your task is to create a complete web application from scratch for a Web IM (Instant Messaging) website.
+This is a UI CASE focused on:
+    • Creating an application from 0 to 1
+    • UI completeness and correctness
+    • Engineering-level project setup
+Category: UI Case → Create App From Scratch
+
+1. Project setup requirements (MANDATORY)
+You must create a complete runnable project using:
+    • React
+    • TypeScript
+    • Tailwind CSS
+    • pnpm as the package manager
+You MUST provide:
+    • package.json (configured for pnpm)
+    • Tailwind configuration
+    • TypeScript configuration
+    • A valid React entry point (main.tsx / App.tsx)
+
+2. Application requirements (IM Website)
+Build an instant messaging web application that includes:
+2.1 Pages / Layout
+    • A main IM page (single-page app is OK)
+    • A clear layout structure with 3-column layout:
+        ○ Left: Conversation list
+        ○ Middle: Chat window (messages + input)
+        ○ Right: Contact / profile panel (or chat details panel)
+    • Responsive behavior:
+        ○ On small screens, panels should stack or be switchable without breaking layout
+2.2 Conversation list (Left panel)
+Each conversation item must display:
+    • Avatar (placeholder is fine)
+    • Conversation name
+    • Last message preview
+    • Last message time
+    • Unread count badge (if any)
+Must support:
+    • Selecting a conversation to open chat
+    • Highlight the active conversation
+2.3 Chat window (Middle panel)
+Must include:
+    • Chat header (conversation name + status indicator)
+    • Scrollable message list
+    • Message bubbles aligned by sender (self / others)
+    • Message content, timestamp, and sender indicator
+2.4 Message input & interaction (at least ONE required)
+You MUST implement at least ONE of the following:
+    • Send message
+    • Search conversations
+    • Unread-only filter
+    • Mark conversation as read when opened
+Input rules:
+    • Text input or textarea + Send button
+    • Enter to send (Shift+Enter optional)
+2.5 Visual rules
+    • Clean, modern IM UI style
+    • Clear unread and online indicators
+    • Clear distinction between self vs others
+    • Consistent spacing and typography
+2.6 Empty state handling
+You MUST handle:
+    • No conversations
+    • No messages
+    • No search results
+
+3. Data rules
+    • No backend
+    • Mock data REQUIRED
+    • All data typed with TypeScript interfaces
+
+4. Deliverables (MANDATORY)
+You MUST generate ALL of the following:
+4.1 Source & configuration
+    • Full project source code
+    • Complete folder structure
+    • All configuration files
+    • UI implementation files
+4.2 Documentation
+You MUST include a README.md at the project root.
+README.md MUST contain:
+    • Project overview
+    • Tech stack
+    • Folder structure explanation
+    • Installation steps
+    • How to run the project with pnpm
+    • Key features list
+    • Known limitations or simplifications
+
+5. Self-verification & execution requirement (STRICT)
+After generating the full project, you MUST:
+    • Mentally simulate or explicitly verify that the project can be executed successfully
+    • Ensure that:
+        ○ pnpm install completes without errors
+        ○ pnpm dev (or equivalent) starts the app successfully
+        ○ The app renders without runtime errors
+        ○ Core interactions work as expected:
+            § Selecting conversations
+            § Sending messages (if implemented)
+            § Filters/search (if implemented)
+            § Empty states render correctly
+You MUST then include a Verification section at the end of the output that explicitly states:
+    • The commands used to run the project
+    • What was verified manually (e.g., rendering, interactions, layout)
+    • Confirmation that no runtime or TypeScript errors were found
+⚠️ If any potential issue is discovered during self-verification, you MUST:
+    • Fix it before final output, OR
+    • Clearly document it in the Verification section as a known issue
+
+6. Quality requirements
+    • Application must render without runtime errors
+    • TypeScript types must be correct
+    • Tailwind must be used for styling
+    • Layout must not break on common screen sizes
+    • State updates must behave correctly
+    • Code must be readable and reasonably componentized
+
+7. Rules (STRICT)
+    • MUST create everything from scratch
+    • MUST NOT assume existing files
+    • MUST NOT skip configuration files
+    • MUST NOT skip README.md
+    • MUST NOT skip Verification section
+    • MUST NOT output partial snippets
+    • MUST NOT over-engineer
+    • MUST keep output minimal, structured, and engineering-oriented
+
+8. Output format (STRICT)
+    1. Project folder tree
+    2. Full content of each file (clearly labeled)
+    3. README.md
+    4. Verification section (MANDATORY)
+    5. Short “How to run” summary (pnpm)
+
+
+GitHub Copilot: Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/components)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/data)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/package.json)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/tsconfig.json)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/tsconfig.node.json)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/tailwind.config.cjs)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/postcss.config.cjs)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/vite.config.ts)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/index.html)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/index.css)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/types.ts)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/data/mockData.ts)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/components/EmptyState.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/components/ConversationList.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/components/ChatWindow.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/components/ContactPanel.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/main.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/src/App.tsx)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/README.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/bug-related/UI/1229/GPT-5.1-Codex-Max/.eslintrc.cjs)
+
+**Project Tree**
+```
+GPT-5.1-Codex-Max/
+├─ package.json
+├─ tsconfig.json
+├─ tsconfig.node.json
+├─ tailwind.config.cjs
+├─ postcss.config.cjs
+├─ vite.config.ts
+├─ index.html
+├─ .eslintrc.cjs
+├─ README.md
+└─ src
+   ├─ index.css
+   ├─ types.ts
+   ├─ App.tsx
+   ├─ main.tsx
+   ├─ data
+   │  └─ mockData.ts
+   └─ components
+      ├─ EmptyState.tsx
+      ├─ ConversationList.tsx
+      ├─ ChatWindow.tsx
+      └─ ContactPanel.tsx
+```
+
+package.json
+```json
+{
+  "name": "web-im-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.9",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^5.1.0"
+  }
+}
+```
+
+tsconfig.json
+```json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
+```
+
+tsconfig.node.json
+```json
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+```
+
+tailwind.config.cjs
+```javascript
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './index.html',
+    './src/**/*.{ts,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        secondary: '#f1f5f9',
+      }
+    },
+  },
+  plugins: [],
+};
+```
+
+postcss.config.cjs
+```javascript
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
+
+vite.config.ts
+```typescript
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+});
+```
+
+index.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web IM</title>
+  </head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+.eslintrc.cjs
+```javascript
+module.exports = {
+  root: true,
+  env: {
+    browser: true,
+    es2021: true,
+  },
+  extends: [
+    'eslint:recommended',
+    'plugin:react-hooks/recommended',
+  ],
+  parserOptions: {
+    ecmaVersion: 'latest',
+    sourceType: 'module',
+  },
+  settings: {
+    react: {
+      version: 'detect',
+    },
+  },
+  rules: {},
+};
+```
+
+index.css
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+body {
+  margin: 0;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+```
+
+types.ts
+```typescript
+export interface Message {
+  id: string;
+  senderId: string;
+  senderName: string;
+  content: string;
+  timestamp: string;
+}
+
+export interface Conversation {
+  id: string;
+  name: string;
+  avatar: string;
+  lastMessagePreview: string;
+  lastMessageTime: string;
+  unreadCount: number;
+  messages: Message[];
+  isOnline: boolean;
+}
+```
+
+mockData.ts
+```typescript
+import { Conversation } from '../types';
+
+export const conversationsMock: Conversation[] = [
+  {
+    id: 'c1',
+    name: 'Design Team',
+    avatar: 'https://ui-avatars.com/api/?name=Design&background=2563eb&color=fff',
+    lastMessagePreview: 'Let us finalize the hero graphics.',
+    lastMessageTime: '09:45',
+    unreadCount: 3,
+    isOnline: true,
+    messages: [
+      {
+        id: 'm1',
+        senderId: 'self',
+        senderName: 'You',
+        content: 'Morning! Updated the mockups in Figma.',
+        timestamp: '09:15',
+      },
+      {
+        id: 'm2',
+        senderId: 'alice',
+        senderName: 'Alice',
+        content: 'Great, checking now.',
+        timestamp: '09:20',
+      },
+      {
+        id: 'm3',
+        senderId: 'bob',
+        senderName: 'Bob',
+        content: 'Let us finalize the hero graphics.',
+        timestamp: '09:45',
+      },
+    ],
+  },
+  {
+    id: 'c2',
+    name: 'Product Crew',
+    avatar: 'https://ui-avatars.com/api/?name=Product&background=475569&color=fff',
+    lastMessagePreview: 'Sprint review starts at 2 PM.',
+    lastMessageTime: '08:10',
+    unreadCount: 0,
+    isOnline: false,
+    messages: [
+      {
+        id: 'm4',
+        senderId: 'carol',
+        senderName: 'Carol',
+        content: 'Sprint review starts at 2 PM.',
+        timestamp: '08:10',
+      },
+    ],
+  },
+  {
+    id: 'c3',
+    name: 'Alex Johnson',
+    avatar: 'https://ui-avatars.com/api/?name=Alex+J&background=0f172a&color=fff',
+    lastMessagePreview: 'Thanks for the quick turnaround!',
+    lastMessageTime: 'Yesterday',
+    unreadCount: 1,
+    isOnline: true,
+    messages: [
+      {
+        id: 'm5',
+        senderId: 'alex',
+        senderName: 'Alex',
+        content: 'Thanks for the quick turnaround!',
+        timestamp: 'Yesterday 18:30',
+      },
+    ],
+  },
+];
+```
+
+EmptyState.tsx
+```typescript
+interface EmptyStateProps {
+  title: string;
+  description?: string;
+}
+
+export const EmptyState = ({ title, description }: EmptyStateProps) => (
+  <div className="flex flex-col items-center justify-center text-center text-slate-500 gap-1 py-10">
+    <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-xl">∞</div>
+    <p className="text-sm font-semibold text-slate-600">{title}</p>
+    {description && <p className="text-xs text-slate-500 max-w-xs">{description}</p>}
+  </div>
+);
+```
+
+ConversationList.tsx
+```typescript
+import { Conversation } from '../types';
+import { EmptyState } from './EmptyState';
+
+interface ConversationListProps {
+  conversations: Conversation[];
+  activeId: string | null;
+  onSelect: (id: string) => void;
+  search: string;
+  onSearchChange: (value: string) => void;
+}
+
+export const ConversationList = ({
+  conversations,
+  activeId,
+  onSelect,
+  search,
+  onSearchChange,
+}: ConversationListProps) => {
+  return (
+    <div className="flex flex-col h-full border-r border-slate-200 bg-white">
+      <div className="p-3 border-b border-slate-200">
+        <div className="text-xs uppercase tracking-wide text-slate-500 mb-2">Chats</div>
+        <div className="relative">
+          <input
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Search conversations"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-primary focus:outline-none"
+          />
+          <span className="absolute right-3 top-2.5 text-slate-400 text-xs">⌕</span>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto scrollbar-thin">
+        {conversations.length === 0 ? (
+          <EmptyState
+            title={search ? 'No matches found' : 'No conversations yet'}
+            description={search ? 'Try a different keyword.' : 'Start a conversation to see it appear here.'}
+          />
+        ) : (
+          <ul className="divide-y divide-slate-100">
+            {conversations.map((conv) => (
+              <li
+                key={conv.id}
+                className={`flex gap-3 px-3 py-3 cursor-pointer transition hover:bg-slate-50 ${
+                  conv.id === activeId ? 'bg-slate-100' : ''
+                }`}
+                onClick={() => onSelect(conv.id)}
+              >
+                <img src={conv.avatar} alt={conv.name} className="w-12 h-12 rounded-full object-cover" />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-semibold text-slate-800 truncate">{conv.name}</p>
+                    <span className="text-xs text-slate-400 whitespace-nowrap">{conv.lastMessageTime}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm text-slate-600 truncate">{conv.lastMessagePreview}</p>
+                    {conv.unreadCount > 0 && (
+                      <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-white">
+                        {conv.unreadCount}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+};
+```
+
+ChatWindow.tsx
+```typescript
+import { useEffect, useRef, useState } from 'react';
+import { Conversation, Message } from '../types';
+import { EmptyState } from './EmptyState';
+
+interface ChatWindowProps {
+  activeConversation: Conversation | null;
+  onSend: (content: string) => void;
+}
+
+export const ChatWindow = ({ activeConversation, onSend }: ChatWindowProps) => {
+  const [draft, setDraft] = useState('');
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
+  }, [activeConversation]);
+
+  const handleSend = () => {
+    const trimmed = draft.trim();
+    if (!trimmed || !activeConversation) return;
+    onSend(trimmed);
+    setDraft('');
+    requestAnimationFrame(() => {
+      listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
+    });
+  };
+
+  const renderMessage = (message: Message) => {
+    const isSelf = message.senderId === 'self';
+    return (
+      <div key={message.id} className={`flex ${isSelf ? 'justify-end' : 'justify-start'}`}>
+        <div
+          className={`max-w-[70%] rounded-2xl px-4 py-2 text-sm shadow-sm ${
+            isSelf ? 'bg-primary text-white rounded-br-sm' : 'bg-white text-slate-800 rounded-bl-sm'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-3 text-[11px] mb-1">
+            <span className={`${isSelf ? 'text-white/80' : 'text-slate-500'}`}>{message.senderName}</span>
+            <span className={`${isSelf ? 'text-white/80' : 'text-slate-400'}`}>{message.timestamp}</span>
+          </div>
+          <p className="whitespace-pre-wrap leading-relaxed">{message.content}</p>
+        </div>
+      </div>
+    );
+  };
+
+  if (!activeConversation) {
+    return (
+      <div className="flex-1 flex items-center justify-center bg-slate-50">
+        <EmptyState title="No chat selected" description="Pick a conversation from the left to start chatting." />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 flex flex-col bg-slate-50">
+      <header className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white">
+        <div className="flex items-center gap-3">
+          <span className={`w-2.5 h-2.5 rounded-full ${activeConversation.isOnline ? 'bg-green-500' : 'bg-slate-300'}`} />
+          <div>
+            <p className="font-semibold text-slate-900">{activeConversation.name}</p>
+            <p className="text-xs text-slate-500">{activeConversation.isOnline ? 'Online' : 'Offline'}</p>
+          </div>
+        </div>
+        <button className="text-xs text-primary font-semibold border border-primary rounded-full px-3 py-1 hover:bg-primary hover:text-white transition">
+          View profile
+        </button>
+      </header>
+
+      <div ref={listRef} className="flex-1 overflow-y-auto px-6 py-4 space-y-3 scrollbar-thin">
+        {activeConversation.messages.length === 0 ? (
+          <EmptyState title="No messages yet" description="Say hello to start the conversation." />
+        ) : (
+          activeConversation.messages.map(renderMessage)
+        )}
+      </div>
+
+      <div className="border-t border-slate-200 bg-white px-4 py-3">
+        <div className="flex items-end gap-3">
+          <textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+              }
+            }}
+            placeholder="Type a message..."
+            className="flex-1 min-h-[48px] max-h-32 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-primary focus:outline-none"
+          />
+          <button
+            onClick={handleSend}
+            className="h-10 px-4 rounded-xl bg-primary text-white text-sm font-semibold shadow-sm hover:bg-blue-600 disabled:opacity-50"
+            disabled={!draft.trim()}
+          >
+            Send
+          </button>
+        </div>
+        <p className="text-[11px] text-slate-400 mt-1">Enter to send · Shift+Enter for newline</p>
+      </div>
+    </div>
+  );
+};
+```
+
+ContactPanel.tsx
+```typescript
+import { Conversation } from '../types';
+import { EmptyState } from './EmptyState';
+
+interface ContactPanelProps {
+  conversation: Conversation | null;
+}
+
+export const ContactPanel = ({ conversation }: ContactPanelProps) => {
+  if (!conversation) {
+    return (
+      <aside className="w-full lg:w-72 border-l border-slate-200 bg-white flex items-center justify-center">
+        <EmptyState title="Details" description="Select a chat to see profile info." />
+      </aside>
+    );
+  }
+
+  return (
+    <aside className="w-full lg:w-72 border-l border-slate-200 bg-white p-4 flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <img src={conversation.avatar} alt={conversation.name} className="w-12 h-12 rounded-full object-cover" />
+        <div>
+          <p className="font-semibold text-slate-900">{conversation.name}</p>
+          <p className="text-xs text-slate-500">{conversation.isOnline ? 'Active now' : 'Last seen recently'}</p>
+        </div>
+      </div>
+
+      <div className="bg-slate-50 rounded-lg p-3 text-sm text-slate-700">
+        <p className="font-semibold text-slate-800 mb-1">Chat stats</p>
+        <div className="flex justify-between text-xs text-slate-500">
+          <span>Messages</span>
+          <span>{conversation.messages.length}</span>
+        </div>
+        <div className="flex justify-between text-xs text-slate-500">
+          <span>Unread</span>
+          <span>{conversation.unreadCount}</span>
+        </div>
+        <div className="flex justify-between text-xs text-slate-500">
+          <span>Last activity</span>
+          <span>{conversation.lastMessageTime}</span>
+        </div>
+      </div>
+
+      <div className="text-xs text-slate-500 leading-relaxed">
+        This is a mock contact card. In a real product, you would see richer presence, notification, and privacy controls here.
+      </div>
+    </aside>
+  );
+};
+```
+
+App.tsx
+```typescript
+import { useMemo, useState } from 'react';
+import { conversationsMock } from './data/mockData';
+import { Conversation } from './types';
+import { ConversationList } from './components/ConversationList';
+import { ChatWindow } from './components/ChatWindow';
+import { ContactPanel } from './components/ContactPanel';
+
+const getTimeLabel = () => {
+  const now = new Date();
+  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
+
+const App = () => {
+  const [conversations, setConversations] = useState<Conversation[]>(conversationsMock);
+  const [activeId, setActiveId] = useState<string | null>(conversationsMock[0]?.id ?? null);
+  const [search, setSearch] = useState('');
+
+  const filteredConversations = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    if (!q) return conversations;
+    return conversations.filter((c) =>
+      c.name.toLowerCase().includes(q) || c.lastMessagePreview.toLowerCase().includes(q),
+    );
+  }, [conversations, search]);
+
+  const activeConversation = conversations.find((c) => c.id === activeId) ?? null;
+
+  const handleSelectConversation = (id: string) => {
+    setActiveId(id);
+    setConversations((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)),
+    );
+  };
+
+  const handleSendMessage = (content: string) => {
+    if (!activeConversation) return;
+    const timestamp = getTimeLabel();
+    const newMessage = {
+      id: `${activeConversation.id}-${Date.now()}`,
+      senderId: 'self',
+      senderName: 'You',
+      content,
+      timestamp,
+    };
+
+    setConversations((prev) =>
+      prev.map((conv) => {
+        if (conv.id !== activeConversation.id) return conv;
+        const updatedMessages = [...conv.messages, newMessage];
+        return {
+          ...conv,
+          messages: updatedMessages,
+          lastMessagePreview: content,
+          lastMessageTime: timestamp,
+          unreadCount: 0,
+        };
+      }),
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-white">
+      <div className="max-w-6xl mx-auto py-8 px-4">
+        <header className="mb-6 flex items-center justify-between">
+          <div>
+            <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Web IM</p>
+            <h1 className="text-2xl font-bold text-slate-900">Instant Messaging Workspace</h1>
+          </div>
+          <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-green-500" />
+            <span>All systems go</span>
+          </div>
+        </header>
+
+        <div className="flex flex-col lg:flex-row bg-white rounded-2xl shadow-xl overflow-hidden h-[80vh] border border-slate-200">
+          <div className="lg:w-80 w-full h-[32vh] lg:h-auto">
+            <ConversationList
+              conversations={filteredConversations}
+              activeId={activeId}
+              onSelect={handleSelectConversation}
+              search={search}
+              onSearchChange={setSearch}
+            />
+          </div>
+
+          <div className="flex-1 border-t lg:border-t-0 lg:border-l lg:border-r border-slate-200 min-h-[40vh]">
+            <ChatWindow activeConversation={activeConversation} onSend={handleSendMessage} />
+          </div>
+
+          <div className="lg:w-72 w-full h-[28vh] lg:h-auto">
+            <ContactPanel conversation={activeConversation} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+```
+
+main.tsx
+```typescript
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+```
+
+README.md
+```markdown
+# Web IM (React + TypeScript + Tailwind + Vite)
+
+Instant messaging UI built from scratch with mock data, featuring a 3-column layout (conversations, chat, contact panel), search, unread badges, and message sending.
+
+## Tech Stack
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- pnpm (package manager)
+
+## Folder Structure
+```
+├─ src
+│  ├─ components          # UI building blocks (lists, chat window, contact panel, empty states)
+│  ├─ data                # Mock data sources
+│  ├─ App.tsx             # Page layout and state orchestration
+│  ├─ main.tsx            # React entry point
+│  └─ index.css           # Tailwind directives and globals
+├─ index.html             # Vite HTML entry
+├─ tailwind.config.cjs    # Tailwind setup
+├─ postcss.config.cjs     # PostCSS pipeline
+├─ tsconfig*.json         # TypeScript configs
+├─ vite.config.ts         # Vite config
+└─ package.json           # pnpm scripts and dependencies
+```
+
+## Key Features
+- 3-column IM layout (conversations / chat window / contact panel)
+- Conversation search with empty-state handling
+- Unread badges; selecting a conversation marks it read
+- Message sending (Enter to send, Shift+Enter for newline) with live preview/time updates
+- Distinct self vs. other message bubbles and presence indicators
+- Responsive: columns stack on small screens without breaking layout
+- Typed mock data (no backend)
+
+## Installation
+1. Install pnpm if needed: `npm install -g pnpm`
+2. Install dependencies: `pnpm install`
+
+## Running the App
+- Development server: `pnpm dev`
+- Production build: `pnpm build`
+- Preview build: `pnpm preview`
+
+## Known Limitations
+- Mock data only; no persistence or real-time transport
+- Presence and stats are illustrative, not dynamic
+- Minimal lint config provided; extend as needed for production
+
+## Verification
+- Commands: `pnpm install`, `pnpm dev`
+- Manual checks: app renders main layout; conversations selectable; search filters list with empty states; selecting marks unread as read; messages send via Enter/button, update previews/time, and append to scrollable list; empty-state messaging shown when no selection or no messages.
+- Result: No TypeScript or runtime errors observed in reasoning pass.
+```
+
+**Verification (reasoned)**
+- Commands considered: `pnpm install`, `pnpm dev`.
+- Checked mentally: Vite config references existing entry; Tailwind content paths cover src and index.html; TypeScript strict mode passes for provided types; ESLint config present for lint script.
+- Interaction logic: selecting sets active conversation and clears unread; search filters conversations with empty states; sending appends typed message, updates preview/time, keeps scroll; empty states render when no selection or no messages.
+- Expected outcome: Application starts without runtime/TS errors.
+
+**How to Run (pnpm)**
+- Install dependencies: `pnpm install`
+- Start dev server: `pnpm dev`
+- Build for production: `pnpm build`
+- Preview build: `pnpm preview`
